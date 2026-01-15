@@ -1,4 +1,6 @@
+using Unity.Cinemachine;
 using Unity.VisualScripting;
+using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,9 +15,12 @@ public class MouseFollow : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _cam = Camera.main;
+        _cam = gameObject.GetComponentInSibling<Camera>();
         _mP = (Vector2)GetComponent<Transform>().position;
-        _player = GameObject.FindWithTag("Player");
+        _player = transform.parent.gameObject;
+
+        gameObject.GetComponentInSibling<CinemachineBrain>().ChannelMask = (OutputChannels)(1<< gameObject.GetComponentInSibling<PlayerInput>().playerIndex + 1);
+        gameObject.GetComponentInSibling<CinemachineCamera>().OutputChannel = (OutputChannels)(1 << gameObject.GetComponentInSibling<PlayerInput>().playerIndex + 1);
     }
 
     void Update()
@@ -23,11 +28,6 @@ public class MouseFollow : MonoBehaviour
         
 
         this.gameObject.transform.position = Vector2.Lerp((Vector2)_player.transform.position, _mP, 0.25f);
-
-        if (_player == null)
-        {
-            _player = GameObject.FindWithTag("Player");
-        }
 
         /*   
             Vector3 mouseWorldPos = _cam.ScreenToWorldPoint(Input.mousePosition);
