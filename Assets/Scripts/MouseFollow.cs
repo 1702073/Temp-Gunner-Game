@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class MouseFollow : MonoBehaviour
 {
@@ -19,13 +20,49 @@ public class MouseFollow : MonoBehaviour
 
     void Update()
     {
-        Vector3 mouseWorldPos = _cam.ScreenToWorldPoint(Input.mousePosition);
-
-        _mP = (Vector2)mouseWorldPos;
-
-        mouseWorldPos.z = 0f; // ensure no depth offset in 2D
-
+        
 
         this.gameObject.transform.position = Vector2.Lerp((Vector2)_player.transform.position, _mP, 0.25f);
+
+        if (_player == null)
+        {
+            _player = GameObject.FindWithTag("Player");
+        }
+
+        /*   
+            Vector3 mouseWorldPos = _cam.ScreenToWorldPoint(Input.mousePosition);
+
+            _mP = (Vector2)mouseWorldPos;
+
+            mouseWorldPos.z = 0f; // ensure no depth offset in 2D
+
+            this.gameObject.transform.position = Vector2.Lerp((Vector2)_player.transform.position, _mP, 0.25f);
+        */
+    }
+    
+     public void Controller_Aim(InputAction.CallbackContext ctx)
+     {
+         if (ctx.control.device != Mouse.current)
+         {
+             _mP = ctx.ReadValue<Vector2>();
+             Debug.Log("UPDATE");
+         }
+         else
+         {
+             Debug.Log("AAAAAAAAAAAAAA");
+         }
+             //mouseWorldPos.z = 0f; // ensure no depth offset in 2D
+     }
+    
+    public void Mouse_Aim(InputAction.CallbackContext ctx)
+    {
+        if (ctx.control.device == Mouse.current)
+        {
+            Vector3 mouseWorldPos = _cam.ScreenToWorldPoint(Input.mousePosition);
+
+            _mP = (Vector2)mouseWorldPos;
+
+            mouseWorldPos.z = 0f; // ensure no depth offset in 2D
+        }
     }
 }
