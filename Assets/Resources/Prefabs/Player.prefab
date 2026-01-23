@@ -156,7 +156,7 @@ MonoBehaviour:
   IgnoreTimeScale: 0
   WorldUpOverride: {fileID: 0}
   ChannelMask: -1
-  UpdateMethod: 2
+  UpdateMethod: 0
   BlendUpdateMethod: 1
   LensModeOverride:
     Enabled: 0
@@ -391,18 +391,6 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 7657814562074596511}
         m_TargetAssemblyTypeName: MouseFollow, Assembly-CSharp
-        m_MethodName: Controller_Aim
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 7657814562074596511}
-        m_TargetAssemblyTypeName: MouseFollow, Assembly-CSharp
         m_MethodName: Mouse_Aim
         m_Mode: 0
         m_Arguments:
@@ -416,7 +404,19 @@ MonoBehaviour:
     m_ActionId: 6b444451-8a00-4d00-a97e-f47457f736a8
     m_ActionName: 'Player/Look[/Mouse/delta,/Pen/delta]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6651162135196375690}
+        m_TargetAssemblyTypeName: Shoot, Assembly-CSharp
+        m_MethodName: pewPew
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 6c2ab1b8-8984-453a-af3d-a3c78ae1679a
     m_ActionName: 'Player/Attack[/Mouse/leftButton,/Keyboard/enter]'
   - m_PersistentCalls:
@@ -483,6 +483,22 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 9caa3d8a-6b2f-4e8e-8bad-6ede561bd9be
     m_ActionName: UI/TrackedDeviceOrientation
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7657814562074596511}
+        m_TargetAssemblyTypeName: MouseFollow, Assembly-CSharp
+        m_MethodName: Controller_Aim
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: c32bbb71-976f-4b03-af22-27b02d04f3e4
+    m_ActionName: 'Player/Look1[/XInputControllerWindows/rightStick]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -513,6 +529,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79ea54d988456084f90a3c600b997b45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _bulletSpeed: 0
+  _damage: 0
+  rb2D: {fileID: 0}
 --- !u!95 &7104799093617028659
 Animator:
   serializedVersion: 7
