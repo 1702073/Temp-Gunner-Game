@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(PlayerInput))]
+[RequireComponent(typeof(Animator))]
 public class Player_Movement : MonoBehaviour
 {
     private Rigidbody2D _rb;
@@ -24,21 +25,27 @@ public class Player_Movement : MonoBehaviour
     public void Move(InputAction.CallbackContext ctx)
     {
         Vector2 inputVector = ctx.ReadValue<Vector2>();
+
         _moveAmount = inputVector * moveSpeed;
 
-        //if (_moveAmount != Vector2.zero)
-        //{
-        _animator.SetFloat("xMovement", inputVector.x);
-        _animator.SetFloat("yMovement", inputVector.y);
-        //}
+        if (_moveAmount != Vector2.zero)
+        {
+            _animator.SetFloat("xMovement", inputVector.x);
+            _animator.SetFloat("yMovement", inputVector.y);
+        }
     }
 
-    public void SpeedUp(float speedIncrease)
+    public void SpeedChange(float speedChange)
     {
         if (moveSpeed > 11)
         {
             return;
         }
-            moveSpeed += speedIncrease;
+        else if (moveSpeed < 2)
+        {
+            return;
+        }
+        
+        moveSpeed += speedChange;
     }
 }
