@@ -26,6 +26,7 @@ public class Shoot : MonoBehaviour
         if (ctx.performed)
         {
             Instantiate(_bullet, transform.position, transform.rotation);
+            
         }
     }
 }
