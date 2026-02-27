@@ -1,27 +1,33 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class HealthHeartBar : MonoBehaviour
 {
-    public event Action OnPlayerDamaged, OnPlayerDeath, OnPlayerHeal;
-    public float playerHealth = 6, playerMaxHealth = 6;
-    public GameObject heartPrefab;
-    public KeyCode healthUp, healthDown;
-
+    Player_Stats playerStats;
     List<HealthHeart> hearts = new List<HealthHeart>();
+
+    public GameObject heartPrefab;
+
 
     private void OnEnable()
     {
-        OnPlayerDamaged += DrawHearts;
-        OnPlayerHeal += DrawHearts;
+        playerStats.OnPlayerDamaged += DrawHearts;
+        playerStats.OnPlayerHeal += DrawHearts;
     }
 
     private void OnDisable()
     {
-        OnPlayerDamaged -= DrawHearts;
-        OnPlayerHeal -= DrawHearts;
+        playerStats.OnPlayerDamaged -= DrawHearts;
+        playerStats.OnPlayerHeal -= DrawHearts;
+    }
+
+    private void Awake()
+    {
+        playerStats = GetComponentInParent<Player_Stats>();
+        heartPrefab = Resources.Load<GameObject>("Prefabs/Heart");
     }
 
     private void Start()
@@ -31,18 +37,7 @@ public class HealthHeartBar : MonoBehaviour
 
     private void Update()
     {
-        if (playerHealth > playerMaxHealth)
-        {
-            playerHealth = playerMaxHealth;
-        }
-
-        if (playerHealth <= 0)
-        {
-            playerHealth = 0;
-            SceneManager.LoadScene("You Died");
-            Debug.Log("You're Dead");
-            OnPlayerDeath?.Invoke();
-        }
+        
     }
 
     public void DrawHearts()
@@ -50,8 +45,8 @@ public class HealthHeartBar : MonoBehaviour
         ClearHearts();
 
         //Determine how many hearts to make total Based on max health        
-        float maxHealthRemainder = playerMaxHealth % 2;
-        int heartsToMake = (int)((playerMaxHealth / 2) + maxHealthRemainder); //make 5 hearts (2)(2)(1)        
+        float maxHealthRemainder = playerStats.playerMaxHealth % 2;
+        int heartsToMake = (int)((playerStats.playerMaxHealth / 2) + maxHealthRemainder); //make 5 hearts (2)(2)(1)        
 
         for (int i = 0; i < heartsToMake; i++)
         {
@@ -60,7 +55,7 @@ public class HealthHeartBar : MonoBehaviour
 
         for (int i = 0; i < hearts.Count; i++)
         {
-            int heartStatusRemainder = (int)Mathf.Clamp(playerHealth - (i * 2), 0, 2);
+            int heartStatusRemainder = (int)Mathf.Clamp(playerStats.playerHealth - (i * 2), 0, 2);
             hearts[i].SetHeartImage((HealthHeart.HeartStatus)(heartStatusRemainder));
         }
     }
@@ -82,18 +77,5 @@ public class HealthHeartBar : MonoBehaviour
             Destroy(t.gameObject);
         }
         hearts = new List<HealthHeart>();
-    }
-
-    public void TakeDamage(float amount)
-    {
-        playerHealth -= amount;
-        OnPlayerDamaged?.Invoke();
-        Debug.Log($"Damage taken {amount}");
-    }
-
-    public void HealDamage(float amount)
-    {
-        playerHealth += amount;
-        OnPlayerHeal?.Invoke();
     }
 }

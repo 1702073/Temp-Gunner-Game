@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 871049608084797130}
   - component: {fileID: 6551294268694115630}
   m_Layer: 5
-  m_Name: Image
+  m_Name: Heart Bar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35,10 +35,10 @@ RectTransform:
   - {fileID: 7904855109657716823}
   m_Father: {fileID: 7671221792504253412}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -351.68835, y: 194.07648}
-  m_SizeDelta: {x: 397.6233, y: 112.847}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 198.81165, y: -56.423492}
+  m_SizeDelta: {x: 397.6233, y: 112.846985}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5177419104049905733
 CanvasRenderer:
@@ -91,15 +91,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Padding:
-    m_Left: 0
+    m_Left: 67
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
-  m_ChildAlignment: 0
+  m_ChildAlignment: 3
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 100, y: 100}
-  m_Spacing: {x: 0, y: 0}
+  m_CellSize: {x: 2, y: 2}
+  m_Spacing: {x: 120.56, y: 0}
   m_Constraint: 0
   m_ConstraintCount: 2
 --- !u!114 &6551294268694115630
@@ -114,11 +114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00fd5a7c9ac071540b5d341c5a37f538, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerHealth: 6
-  playerMaxHealth: 6
   heartPrefab: {fileID: 7301348894463624302, guid: 137e011e7e946ba4684f58ecd8b2749c, type: 3}
-  healthUp: 112
-  healthDown: 108
 --- !u!1 &2269359297585163130
 GameObject:
   m_ObjectHideFlags: 0
@@ -324,6 +320,7 @@ GameObject:
   - component: {fileID: 3001428409599549588}
   - component: {fileID: 6651162135196375690}
   - component: {fileID: 3330875276398764348}
+  - component: {fileID: 858285070618911258}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -344,9 +341,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7671221792504253412}
-  - {fileID: 2721899758157034636}
   - {fileID: 5159062696412823656}
+  - {fileID: 7671221792504253412}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7946231479914037528
@@ -477,7 +473,7 @@ Animator:
   m_GameObject: {fileID: 3355874378481740271}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 78bc7fdaf0bd3104f8f572d2cfdb0e9c, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -675,7 +671,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 299a9ea68018b394b8cbaa19c1c89b27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 5
 --- !u!114 &6651162135196375690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -703,6 +698,55 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b51474407f6e93b4b9e0e0932e9a6510, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &858285070618911258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3355874378481740271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b092fe80f3b700468b6af836a4e8480, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerHealth: 6
+  playerMaxHealth: 6
+  moveSpeed: 5
+  healthUp:
+    m_Name: Health Up
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 1049aa72-48b0-46a3-9eab-c99b43059386
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 2f394223-b5a5-4327-bccb-1af085cdc887
+      m_Path: <Keyboard>/p
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Health Up
+      m_Flags: 0
+    m_Flags: 0
+  healthDown:
+    m_Name: Health Down
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: d00ac1d6-b3ed-4104-8cc5-ea8dfb5d9a49
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 1e66eccc-f968-4bcc-bc73-37fad9c650bd
+      m_Path: <Keyboard>/l
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Health Down
+      m_Flags: 0
+    m_Flags: 0
 --- !u!1 &4103473183330264463
 GameObject:
   m_ObjectHideFlags: 0
@@ -734,6 +778,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3662034391304123351}
+  - {fileID: 2721899758157034636}
   m_Father: {fileID: 2743402145444681020}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7657814562074596511
@@ -796,8 +841,8 @@ Canvas:
   m_GameObject: {fileID: 5394121610125834708}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
+  m_RenderMode: 1
+  m_Camera: {fileID: 320381067578819565}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -822,12 +867,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -881,7 +926,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2743402145444681020}
+  m_Father: {fileID: 5159062696412823656}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6366002964325312127
 MonoBehaviour:

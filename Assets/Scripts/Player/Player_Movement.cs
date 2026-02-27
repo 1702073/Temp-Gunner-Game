@@ -5,16 +5,18 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Animator))]
 public class Player_Movement : MonoBehaviour
 {
+    Player_Stats playerStats;
+
     private Rigidbody2D _rb;
-    //private Animator _animator;
+    private Animator _animator;
 
     private Vector2 _moveAmount;
-    public float moveSpeed = 5f;
 
     private void Awake()
     {
+        playerStats = GetComponent<Player_Stats>();
         _rb = GetComponent<Rigidbody2D>();
-        //_animator = GetComponent<Animator>();
+        _animator = GetComponent<Animator>();
     }
 
     void Update()
@@ -26,26 +28,12 @@ public class Player_Movement : MonoBehaviour
     {
         Vector2 inputVector = ctx.ReadValue<Vector2>();
 
-        _moveAmount = inputVector * moveSpeed;
+        _moveAmount = inputVector * playerStats.moveSpeed;
 
-        //if (_moveAmount != Vector2.zero)
-        //{
-        //    _animator.SetFloat("xMovement", inputVector.x);
-        //    _animator.SetFloat("yMovement", inputVector.y);
-        //}
-    }
-
-    public void SpeedChange(float speedChange)
-    {
-        if (moveSpeed > 11)
+        if (_moveAmount != Vector2.zero)
         {
-            return;
+            _animator.SetFloat("xMovement", inputVector.x);
+            _animator.SetFloat("yMovement", inputVector.y);
         }
-        else if (moveSpeed < 2)
-        {
-            return;
-        }
-        
-        moveSpeed += speedChange;
     }
 }
