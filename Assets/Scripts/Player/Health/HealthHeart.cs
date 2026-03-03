@@ -5,12 +5,7 @@ public class HealthHeart : MonoBehaviour
 {
     public Sprite fullHeart, halfHeart, emptyHeart;
     Image heartImage;
-    public enum HeartStatus
-    {
-        Empty = 0,
-        Half = 1,
-        Full = 2
-    }
+   
 
     private void Awake()
     {
@@ -31,5 +26,12 @@ public class HealthHeart : MonoBehaviour
                 heartImage.sprite = fullHeart;
                 break;
         }
+    } 
+
+    public enum HeartStatus
+    {
+        Empty = 0,
+        Half = 1,
+        Full = 2
     }
 }

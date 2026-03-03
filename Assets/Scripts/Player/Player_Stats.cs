@@ -6,25 +6,27 @@ using UnityEngine.SceneManagement;
 
 public class Player_Stats : MonoBehaviour
 {
+    public event Action OnPlayerDamaged, OnPlayerDeath, OnPlayerHeal;
+
+    public KeyCode healthDown = KeyCode.L, healthUp = KeyCode.P;
+
     public int playerHealth = 6, playerMaxHealth = 6;
     public float moveSpeed = 5f;
-
-    public InputAction healthUp, healthDown;
-    public event Action OnPlayerDamaged, OnPlayerDeath, OnPlayerHeal;
+    [SerializeField] private float _speedMin = 2, _speedMax = 10;
 
     public void StatLimit()
     {
-        //Move Speed Limits
-        if (moveSpeed > 11)
+        // Move Speed Limits
+        if (moveSpeed < _speedMin)
         {
             return;
         }
-        else if (moveSpeed < 2)
+        else if (moveSpeed > _speedMax)
         {
-            return;
+            moveSpeed = _speedMax;
         }
 
-        //Health Limits
+        // Health Limits
         if (playerHealth > playerMaxHealth)
         {
             playerHealth = playerMaxHealth;
@@ -39,8 +41,7 @@ public class Player_Stats : MonoBehaviour
         }
     }
 
-    //Stat Change Methods
-
+    // Stat Change Methods
     public void TakeDamage(int amount)
     {
         playerHealth -= amount;
@@ -64,14 +65,16 @@ public class Player_Stats : MonoBehaviour
 
     private void Update()
     {
-        if (healthUp.WasPerformedThisFrame())
+        if (Input.GetKeyDown(healthUp))
         {
             HealDamage(1);
+            Debug.Log("Heal");
         }
 
-        if (healthDown.WasPerformedThisFrame())
+        if (Input.GetKeyDown(healthDown))
         {
             TakeDamage(1);
+            Debug.Log("Damage");
         }
     }
 

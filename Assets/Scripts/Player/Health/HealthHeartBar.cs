@@ -7,10 +7,10 @@ using UnityEngine.SceneManagement;
 public class HealthHeartBar : MonoBehaviour
 {
     Player_Stats playerStats;
-    List<HealthHeart> hearts = new List<HealthHeart>();
 
     public GameObject heartPrefab;
 
+    List<HealthHeart> hearts = new List<HealthHeart>();
 
     private void OnEnable()
     {
@@ -33,11 +33,16 @@ public class HealthHeartBar : MonoBehaviour
     private void Start()
     {
         DrawHearts();
-    }
-
-    private void Update()
+    } 
+    
+    public void CreateEmptyHearts()
     {
-        
+        GameObject newHeart = Instantiate(heartPrefab);
+        newHeart.transform.SetParent(transform);
+
+        HealthHeart heartComponent = newHeart.GetComponent<HealthHeart>();
+        heartComponent.SetHeartImage(HealthHeart.HeartStatus.Empty);
+        hearts.Add(heartComponent);
     }
 
     public void DrawHearts()
@@ -58,16 +63,6 @@ public class HealthHeartBar : MonoBehaviour
             int heartStatusRemainder = (int)Mathf.Clamp(playerStats.playerHealth - (i * 2), 0, 2);
             hearts[i].SetHeartImage((HealthHeart.HeartStatus)(heartStatusRemainder));
         }
-    }
-
-    public void CreateEmptyHearts()
-    {
-        GameObject newHeart = Instantiate(heartPrefab);
-        newHeart.transform.SetParent(transform);
-
-        HealthHeart heartComponent = newHeart.GetComponent<HealthHeart>();
-        heartComponent.SetHeartImage(HealthHeart.HeartStatus.Empty);
-        hearts.Add(heartComponent);
     }
 
     public void ClearHearts()
