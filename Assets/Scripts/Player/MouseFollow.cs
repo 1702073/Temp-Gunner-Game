@@ -1,4 +1,5 @@
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -31,7 +32,6 @@ public class MouseFollow : MonoBehaviour
             _difference = _mP - (Vector2)_player.transform.position;
             _mP = (Vector2)_player.transform.position + _difference /* Mathf.Min(_difference.magnitude, 3.5f)*/;
         }
-
         this.gameObject.transform.position = Vector2.Lerp((Vector2)_player.transform.position, _mP, 0.20f);
     }
 

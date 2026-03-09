@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 2143664737235787901}
   - component: {fileID: 5177419104049905733}
   - component: {fileID: 1582592132512915043}
-  - component: {fileID: 871049608084797130}
   - component: {fileID: 6551294268694115630}
+  - component: {fileID: 25943069233141596}
   m_Layer: 5
   m_Name: Heart Bar
   m_TagString: Untagged
@@ -78,30 +78,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &871049608084797130
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1273208304175731956}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Padding:
-    m_Left: 67
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
-  m_ChildAlignment: 3
-  m_StartCorner: 0
-  m_StartAxis: 0
-  m_CellSize: {x: 2, y: 2}
-  m_Spacing: {x: 120.56, y: 0}
-  m_Constraint: 0
-  m_ConstraintCount: 2
 --- !u!114 &6551294268694115630
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115,6 +91,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   heartPrefab: {fileID: 7301348894463624302, guid: 137e011e7e946ba4684f58ecd8b2749c, type: 3}
+--- !u!114 &25943069233141596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1273208304175731956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 4
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
+  m_ChildScaleWidth: 1
+  m_ChildScaleHeight: 1
+  m_ReverseArrangement: 0
 --- !u!1 &2269359297585163130
 GameObject:
   m_ObjectHideFlags: 0
@@ -130,7 +132,7 @@ GameObject:
   - component: {fileID: 8371018585402289890}
   - component: {fileID: 4472619500995711513}
   m_Layer: 0
-  m_Name: Main Camera
+  m_Name: Player Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -161,7 +163,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_BackGroundColor: {r: 0.8563835, g: 0.7688679, b: 1, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -710,43 +712,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b092fe80f3b700468b6af836a4e8480, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  healthDown: 108
+  healthUp: 112
   playerHealth: 6
   playerMaxHealth: 6
   moveSpeed: 5
-  healthUp:
-    m_Name: Health Up
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 1049aa72-48b0-46a3-9eab-c99b43059386
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 2f394223-b5a5-4327-bccb-1af085cdc887
-      m_Path: <Keyboard>/p
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Health Up
-      m_Flags: 0
-    m_Flags: 0
-  healthDown:
-    m_Name: Health Down
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: d00ac1d6-b3ed-4104-8cc5-ea8dfb5d9a49
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 1e66eccc-f968-4bcc-bc73-37fad9c650bd
-      m_Path: <Keyboard>/l
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Health Down
-      m_Flags: 0
-    m_Flags: 0
+  _speedMin: 2
+  _speedMax: 10
 --- !u!1 &4103473183330264463
 GameObject:
   m_ObjectHideFlags: 0
@@ -853,7 +825,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_TargetDisplay: 0
 --- !u!114 &4973013007077228308
 MonoBehaviour:

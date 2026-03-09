@@ -35,7 +35,7 @@ public class Player_Stats : MonoBehaviour
         if (playerHealth <= 0)
         {
             playerHealth = 0;
-            SceneManager.LoadScene("You Died");
+            SceneManager.LoadScene("Death");
             Debug.Log("You're Dead");
             OnPlayerDeath?.Invoke();
         }
@@ -47,6 +47,7 @@ public class Player_Stats : MonoBehaviour
         playerHealth -= amount;
         OnPlayerDamaged?.Invoke();
         Debug.Log($"Damage taken {amount}");
+        StatLimit();
     }
 
     public void HealDamage(int amount)

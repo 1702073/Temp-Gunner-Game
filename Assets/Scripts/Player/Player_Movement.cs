@@ -22,6 +22,12 @@ public class Player_Movement : MonoBehaviour
     void Update()
     {
         _rb.linearVelocity = _moveAmount;
+
+        if (_moveAmount != Vector2.zero)
+        {
+        _animator.SetFloat("xMovement", _moveAmount.x / playerStats.moveSpeed);
+        _animator.SetFloat("yMovement", _moveAmount.y / playerStats.moveSpeed);
+        }
     }
 
     public void Move(InputAction.CallbackContext ctx)
@@ -29,11 +35,5 @@ public class Player_Movement : MonoBehaviour
         Vector2 inputVector = ctx.ReadValue<Vector2>();
 
         _moveAmount = inputVector * playerStats.moveSpeed;
-
-        if (_moveAmount != Vector2.zero)
-        {
-            _animator.SetFloat("xMovement", inputVector.x);
-            _animator.SetFloat("yMovement", inputVector.y);
-        }
     }
 }
